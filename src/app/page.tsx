@@ -13,6 +13,7 @@ import { JourneyDelegationsSection } from "@/components/JourneyDelegationsSectio
 import { StoriesSliderSection } from "@/components/StoriesSliderSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
       <ContactSection />
       <MarqueeStrip />
       <Footer />
+      <WhatsAppFloat />
     </main>
   );
 }
