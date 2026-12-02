@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { ArrowUp, Mail, Phone, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export const Footer: React.FC = () => {
   const { personal } = PORTFOLIO_DATA;
@@ -12,70 +13,134 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#03211a] text-white pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Top Footer Banner: 'Let's Work Together' */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-emerald-900/60 items-center">
-          
-          <div className="lg:col-span-5 space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-              Let&apos;s Work<br />Together
-            </h2>
-            <div className="flex items-center gap-4 text-xs font-semibold text-emerald-200/70 pt-1">
-              <a href={personal.socialLinks.researchGate} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">ResearchGate</a>
-              <span>•</span>
-              <a href={personal.socialLinks.googleScholar} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">Scholar</a>
-              <span>•</span>
-              <a href={personal.socialLinks.linkedin} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
+    <footer className="bg-steel-gradient text-white pt-16 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <a href="#" className="inline-block" aria-label="Dr. Suresh Mani Home">
+              <BrandLogo variant="light" />
+            </a>
+            <p className="text-xs text-white/80 leading-relaxed max-w-xs">
+              Advancing evidence-based physiotherapy, telerehabilitation, and
+              assistive biomechanics through research and clinical mentorship.
+            </p>
+            <div className="flex items-center gap-3 text-xs font-medium text-white/85 pt-1">
+              <a
+                href={personal.socialLinks.researchGate}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white underline-offset-4 hover:underline"
+              >
+                ResearchGate
+              </a>
+              <span className="text-white/40">•</span>
+              <a
+                href={personal.socialLinks.googleScholar}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white underline-offset-4 hover:underline"
+              >
+                Scholar
+              </a>
+              <span className="text-white/40">•</span>
+              <a
+                href={personal.socialLinks.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-white underline-offset-4 hover:underline"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
 
-          {/* Two Outlined Contact Cards with deep emerald background */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            <a
-              href={`mailto:${personal.primaryEmail}`}
-              className="p-5 rounded-2xl border border-emerald-800/40 bg-emerald-950/40 hover:bg-emerald-900/40 transition-all flex items-center gap-4 group"
-            >
-              <div className="w-10 h-10 rounded-full bg-emerald-900/80 flex items-center justify-center text-emerald-300 flex-shrink-0 group-hover:scale-110 transition-transform">
-                <Mail size={18} />
-              </div>
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold text-emerald-300/80">Official Email</div>
-                <div className="text-xs sm:text-sm font-bold text-white truncate">{personal.primaryEmail}</div>
-              </div>
-            </a>
-
-            <a
-              href={`tel:${personal.phone}`}
-              className="p-5 rounded-2xl border border-emerald-800/40 bg-emerald-950/40 hover:bg-emerald-900/40 transition-all flex items-center gap-4 group"
-            >
-              <div className="w-10 h-10 rounded-full bg-emerald-900/80 flex items-center justify-center text-emerald-300 flex-shrink-0 group-hover:scale-110 transition-transform">
-                <Phone size={18} />
-              </div>
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold text-emerald-300/80">Direct Phone</div>
-                <div className="text-xs sm:text-sm font-bold text-white truncate">{personal.phone}</div>
-              </div>
-            </a>
-
+          {/* Quick Links */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              Quick Links
+            </h3>
+            <ul className="space-y-2 text-xs text-white/80">
+              <li>
+                <a href="#" className="hover:text-white transition-colors">
+                  Home
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="hover:text-white transition-colors">
+                  About Professor
+                </a>
+              </li>
+              <li>
+                <a href="#process" className="hover:text-white transition-colors">
+                  Process
+                </a>
+              </li>
+              <li>
+                <a href="#work" className="hover:text-white transition-colors">
+                  Patents &amp; Works
+                </a>
+              </li>
+              <li>
+                <a href="#stories" className="hover:text-white transition-colors">
+                  Stories
+                </a>
+              </li>
+            </ul>
           </div>
 
+          {/* Research Focus */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              Research Focus
+            </h3>
+            <ul className="space-y-2 text-xs text-white/80">
+              <li>Telerehabilitation (telePTsys)</li>
+              <li>Cortical Plasticity &amp; TMS</li>
+              <li>Gait &amp; Wearable Sensors</li>
+              <li>Assistive Robotics</li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+              Contact
+            </h3>
+            <div className="space-y-2 text-xs text-white/80 leading-relaxed">
+              <p>Lovely Professional University, Phagwara, Punjab 144411</p>
+              <p>
+                <a href={`tel:${personal.phone}`} className="hover:text-white">
+                  {personal.phone}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`mailto:${personal.primaryEmail}`}
+                  className="hover:text-white"
+                >
+                  {personal.primaryEmail}
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
-          <p>© 2026 Dr. Suresh Mani. All rights reserved. LPU School of Allied Medical Sciences.</p>
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/70">
+          <p>
+            © 2026 Dr. Suresh Mani. All rights reserved. School of Allied Medical
+            Sciences, LPU.
+          </p>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-emerald-200/80 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors cursor-pointer"
           >
             <span>Back to top</span>
-            <ArrowUp size={14} />
+            <ArrowUp size={13} />
           </button>
         </div>
-
       </div>
     </footer>
   );

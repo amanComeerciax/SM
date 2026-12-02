@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -8,49 +9,21 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const outfit = Outfit({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-heading",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://drsureshmani.com"),
-  title: "Dr. Suresh Mani, BPT, MPT, PhD | Professor & Rehabilitation Scientist",
+  title: "Dr. Suresh Mani | Professor & Rehabilitation Scientist",
   description:
-    "Official academic portfolio of Dr. Suresh Mani, Professor & Deputy Dean at Lovely Professional University. Specialist in Telerehabilitation, Cortical Plasticity, Gait Biomechanics, Wearable Sensors, and Assistive Medical Devices.",
-  keywords: [
-    "Dr. Suresh Mani",
-    "Suresh Mani Physiotherapy",
-    "LPU Physiotherapy",
-    "Telerehabilitation Expert",
-    "Cortical Plasticity",
-    "Gait Biomechanics",
-    "telePTsys",
-    "ERASMUS SPIRIT Project",
-    "Knee Buckling Prevention Device",
-    "Parkinson Tremor Device"
-  ],
-  authors: [{ name: "Dr. Suresh Mani" }],
-  openGraph: {
-    title: "Dr. Suresh Mani | Academic & Research Portfolio",
-    description:
-      "Professor & Deputy Dean at LPU. Innovator of 5 Patents, 33+ SCOPUS/WoS Publications, and ₹8+ Crore in Research Grants.",
-    url: "https://drsureshmani.com",
-    siteName: "Dr. Suresh Mani Portfolio",
-    images: [
-      {
-        url: "/assets/dr-suresh-mani.jpg",
-        width: 800,
-        height: 800,
-        alt: "Dr. Suresh Mani - Professor & Rehabilitation Scientist",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
+    "Official portfolio of Dr. Suresh Mani, Professor & Deputy Dean at LPU. Advancing telerehabilitation, neuro-rehabilitation, gait biomechanics, and assistive medical devices.",
   icons: {
-    icon: "/assets/dr-suresh-mani.jpg",
+    icon: "/assets/logo.svg",
   },
 };
 
@@ -60,12 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${outfit.variable} scroll-smooth`}>
+    <html lang="en" className={`${jakarta.variable} ${cormorant.variable}`}>
       <head>
-        <meta name="theme-color" content="#0a0f1d" />
+        <meta name="theme-color" content="#4f77a3" />
       </head>
-      <body className="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-        {children}
+      <body className="antialiased bg-white text-[#193156] selection:bg-[#4f77a3]/20 selection:text-[#193156]">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

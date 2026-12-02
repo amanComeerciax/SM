@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle2, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
-import { FadeIn, TextReveal, StaggerContainer, StaggerItem } from "@/components/animations/MotionWrapper";
+import { TextReveal } from "@/components/animations/TextReveal";
+import { GsapButton } from "@/components/ui/GsapButton";
 
 export const ContactSection: React.FC = () => {
   const { personal } = PORTFOLIO_DATA;
@@ -11,9 +12,8 @@ export const ContactSection: React.FC = () => {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    phone: "",
     subject: "",
-    message: ""
+    message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -23,212 +23,186 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 bg-[#f5efe4] border-t border-[#ebdcc9] relative overflow-hidden">
-      
-      {/* Decorative ambient gradients */}
-      <div className="absolute top-10 right-10 w-80 h-80 bg-[#fde8ca]/50 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#d8ede3]/40 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+    <section
+      id="contact"
+      className="py-20 sm:py-24 bg-[#f5f8fc] border-t border-[#e3ebf5] relative overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          
-          {/* Left Column: Direct Info */}
+          {/* Left Column: Direct Details */}
           <div className="lg:col-span-5 space-y-6">
-            <FadeIn direction="up" delay={0.1}>
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064e3b] uppercase tracking-widest mb-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#d97706]" />
-                  <span>DIRECT INQUIRIES &amp; COLLABORATION</span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
-                  <TextReveal text="Let's connect" align="left" />
-                </h2>
-              </div>
-
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mt-3">
-                Open to collaborative clinical research, international keynote invitations, and doctoral student mentorship.
+            <div className="space-y-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#4b739e]">
+                Academic &amp; Clinical Inquiries
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#1b3459] leading-[1.12]">
+                <TextReveal
+                  italicPrefix="Let's"
+                  text="Work Together"
+                  italicClassName="font-normal text-[#254675]"
+                />
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4e6582] leading-relaxed max-w-sm">
+                Available for research collaborations, keynote lectures, and
+                doctoral mentorship.
               </p>
-            </FadeIn>
+            </div>
 
-            {/* Clean contact list with warm & mint containers */}
-            <StaggerContainer staggerDelay={0.08} className="space-y-3.5 pt-1">
-              <StaggerItem>
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white/80 border border-[#ebdcc9]">
-                  <div className="w-10 h-10 rounded-xl bg-[#d8ede3] flex items-center justify-center text-[#064e3b] flex-shrink-0">
-                    <Mail size={18} />
+            <div className="space-y-3">
+              <a
+                href={`mailto:${personal.primaryEmail}`}
+                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#dce6f2] hover:border-[#4b739e] transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#edf3fa] text-[#355a85] flex items-center justify-center shrink-0">
+                  <Mail size={17} />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#637a96]">
+                    Email
                   </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Email</div>
-                    <a href={`mailto:${personal.primaryEmail}`} className="text-xs sm:text-sm font-bold text-slate-900 hover:text-[#064e3b] transition-colors truncate block">
-                      {personal.primaryEmail}
-                    </a>
+                  <div className="text-xs sm:text-sm font-bold text-[#1b3459] truncate">
+                    {personal.primaryEmail}
                   </div>
                 </div>
-              </StaggerItem>
+              </a>
 
-              <StaggerItem>
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white/80 border border-[#ebdcc9]">
-                  <div className="w-10 h-10 rounded-xl bg-[#d8ede3] flex items-center justify-center text-[#064e3b] flex-shrink-0">
-                    <Phone size={18} />
+              <a
+                href={`tel:${personal.phone}`}
+                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#dce6f2] hover:border-[#4b739e] transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#edf3fa] text-[#355a85] flex items-center justify-center shrink-0">
+                  <Phone size={17} />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#637a96]">
+                    Phone
                   </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Phone</div>
-                    <a href={`tel:${personal.phone}`} className="text-xs sm:text-sm font-bold text-slate-900 hover:text-[#064e3b] transition-colors">
-                      {personal.phone}
-                    </a>
+                  <div className="text-xs sm:text-sm font-bold text-[#1b3459]">
+                    {personal.phone}
                   </div>
                 </div>
-              </StaggerItem>
+              </a>
 
-              <StaggerItem>
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white/80 border border-[#ebdcc9]">
-                  <div className="w-10 h-10 rounded-xl bg-[#d8ede3] flex items-center justify-center text-[#064e3b] flex-shrink-0">
-                    <MapPin size={18} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Office</div>
-                    <p className="text-xs text-slate-700 font-medium">
-                      School of Allied Medical Sciences, LPU, Punjab, India
-                    </p>
-                  </div>
+              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#dce6f2]">
+                <div className="w-10 h-10 rounded-xl bg-[#edf3fa] text-[#355a85] flex items-center justify-center shrink-0">
+                  <MapPin size={17} />
                 </div>
-              </StaggerItem>
-            </StaggerContainer>
-
-            {/* Connect badges */}
-            <FadeIn direction="up" delay={0.25}>
-              <div className="pt-2 text-xs font-semibold text-slate-500">
-                <div className="text-slate-500 mb-2 font-bold uppercase tracking-wider text-[10px]">Academic Profiles:</div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={personal.socialLinks.researchGate}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-[#ebdcc9] hover:border-[#064e3b] text-slate-700 text-xs transition-colors shadow-2xs"
-                  >
-                    ResearchGate
-                  </a>
-                  <a
-                    href={personal.socialLinks.googleScholar}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-[#ebdcc9] hover:border-[#064e3b] text-slate-700 text-xs transition-colors shadow-2xs"
-                  >
-                    Google Scholar
-                  </a>
-                  <a
-                    href={personal.socialLinks.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-[#ebdcc9] hover:border-[#064e3b] text-slate-700 text-xs transition-colors shadow-2xs"
-                  >
-                    LinkedIn
-                  </a>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#637a96]">
+                    Office
+                  </div>
+                  <div className="text-xs font-medium text-[#3b577c]">
+                    School of Allied Medical Sciences, LPU, Punjab
+                  </div>
                 </div>
               </div>
-            </FadeIn>
+            </div>
           </div>
 
-          {/* Right Column: Clean Form with Warm Card Container and FadeIn */}
+          {/* Right Column: Clean Minimal Form */}
           <div className="lg:col-span-7">
-            <FadeIn direction="up" delay={0.2}>
-              <div className="p-6 sm:p-9 rounded-3xl bg-white border-2 border-[#ebdcc9] shadow-md">
-            {submitted ? (
-              <div className="p-6 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#d8ede3] text-[#064e3b] flex items-center justify-center mx-auto">
-                  <CheckCircle2 size={24} />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900">Message Prepared!</h3>
-                <p className="text-xs text-slate-600">
-                  Thank you, {form.name}. We will get back to you shortly.
-                </p>
-                <div className="pt-2">
-                  <a
-                    href={`mailto:${personal.primaryEmail}?subject=${encodeURIComponent(form.subject || "Collaboration")}&body=${encodeURIComponent(form.message)}`}
-                    className="btn-pill-green text-xs py-2.5 px-6 inline-flex"
-                  >
-                    <span>Open Mail Client</span>
-                    <Mail size={14} />
-                  </a>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Your Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="e.g. Dr. John"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#faf6ee]/70 border border-[#ebdcc9] text-slate-900 text-base sm:text-sm focus:outline-none focus:border-[#064e3b] transition-colors"
-                    />
+            <div className="rounded-[2rem] bg-white border border-[#dce6f2] p-6 sm:p-9 shadow-[0_14px_40px_rgba(27,52,89,0.06)]">
+              {submitted ? (
+                <div className="py-8 text-center space-y-3">
+                  <div className="w-12 h-12 rounded-full bg-[#edf3fa] text-[#355a85] flex items-center justify-center mx-auto">
+                    <CheckCircle2 size={24} />
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Your Email *</label>
-                    <input
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      placeholder="colleague@domain.com"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#faf6ee]/70 border border-[#ebdcc9] text-slate-900 text-base sm:text-sm focus:outline-none focus:border-[#064e3b] transition-colors"
-                    />
+                  <h3 className="text-xl font-bold text-[#1b3459]">
+                    Message Ready
+                  </h3>
+                  <p className="text-xs text-[#556d8c]">
+                    Thank you, {form.name}. Click below to send via your mail
+                    client.
+                  </p>
+                  <div className="pt-2">
+                    <GsapButton
+                      variant="primary"
+                      href={`mailto:${personal.primaryEmail}?subject=${encodeURIComponent(
+                        form.subject || "Academic Collaboration"
+                      )}&body=${encodeURIComponent(form.message)}`}
+                    >
+                      <span>Open Mail Client</span>
+                      <Mail size={14} />
+                    </GsapButton>
                   </div>
                 </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#4a6280] mb-1.5">
+                        Your Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) =>
+                          setForm({ ...form, name: e.target.value })
+                        }
+                        placeholder="Dr. John Doe"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f7fafe] border border-[#dce6f2] text-sm text-[#1b3459] focus:outline-none focus:border-[#4b739e]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-[#4a6280] mb-1.5">
+                        Your Email *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) =>
+                          setForm({ ...form, email: e.target.value })
+                        }
+                        placeholder="colleague@university.edu"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f7fafe] border border-[#dce6f2] text-sm text-[#1b3459] focus:outline-none focus:border-[#4b739e]"
+                      />
+                    </div>
+                  </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
-                    <input
-                      type="tel"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      placeholder="+91..."
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#faf6ee]/70 border border-[#ebdcc9] text-slate-900 text-base sm:text-sm focus:outline-none focus:border-[#064e3b] transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Subject</label>
+                    <label className="block text-xs font-semibold text-[#4a6280] mb-1.5">
+                      Subject
+                    </label>
                     <input
                       type="text"
                       value={form.subject}
-                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                      placeholder="Research / Consultation / Lecture"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#faf6ee]/70 border border-[#ebdcc9] text-slate-900 text-base sm:text-sm focus:outline-none focus:border-[#064e3b] transition-colors"
+                      onChange={(e) =>
+                        setForm({ ...form, subject: e.target.value })
+                      }
+                      placeholder="Research Grant / Keynote / PhD Mentorship"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#f7fafe] border border-[#dce6f2] text-sm text-[#1b3459] focus:outline-none focus:border-[#4b739e]"
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Message *</label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Write a brief message..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#faf6ee]/70 border border-[#ebdcc9] text-slate-900 text-base sm:text-sm focus:outline-none focus:border-[#064e3b] transition-colors resize-none"
-                  />
-                </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#4a6280] mb-1.5">
+                      Message *
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      value={form.message}
+                      onChange={(e) =>
+                        setForm({ ...form, message: e.target.value })
+                      }
+                      placeholder="Share a brief note..."
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#f7fafe] border border-[#dce6f2] text-sm text-[#1b3459] focus:outline-none focus:border-[#4b739e] resize-none"
+                    />
+                  </div>
 
-                <div>
-                  <button type="submit" className="btn-pill-green text-xs sm:text-sm py-3 px-8 w-full sm:w-auto justify-center cursor-pointer">
-                    <span>Send Message</span>
-                    <Send size={14} />
-                  </button>
-                </div>
-              </form>
-            )}
-              </div>
-            </FadeIn>
+                  <div className="pt-1">
+                    <GsapButton type="submit" variant="primary">
+                      <span>Send Message</span>
+                      <Send size={14} />
+                    </GsapButton>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

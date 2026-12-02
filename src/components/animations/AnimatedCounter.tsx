@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { ensureGsapRegistered } from "@/lib/gsap";
 
 interface AnimatedCounterProps {
   value: number;
@@ -15,46 +15,40 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   value,
   prefix = "",
   suffix = "",
-  duration = 1.6,
+  duration = 1.4,
   className = "",
 }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  const numRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!isInView) return;
+    const el = numRef.current;
+    if (!el) return;
 
-    let startTime: number | null = null;
-    let animationFrameId: number;
+    const { gsap } = ensureGsapRegistered();
+    const obj = { val: 0 };
 
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      
-      // Easing function: easeOutQuart
-      const easeProgress = 1 - Math.pow(1 - progress, 4);
-      setCount(Math.floor(easeProgress * value));
+    const ctx = gsap.context(() => {
+      gsap.to(obj, {
+        val: value,
+        duration,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+        onUpdate: () => {
+          el.textContent = `${prefix}${Math.round(obj.val)}${suffix}`;
+        },
+      });
+    }, numRef);
 
-      if (progress < 1) {
-        animationFrameId = requestAnimationFrame(animate);
-      } else {
-        setCount(value);
-      }
-    };
-
-    animationFrameId = requestAnimationFrame(animate);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, [isInView, value, duration]);
+    return () => ctx.revert();
+  }, [value, prefix, suffix, duration]);
 
   return (
-    <span ref={ref} className={className}>
-      {prefix}
-      {count}
-      {suffix}
+    <span ref={numRef} className={className}>
+      {prefix}0{suffix}
     </span>
   );
 };

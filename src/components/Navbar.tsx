@@ -1,91 +1,111 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { GsapButton } from "@/components/ui/GsapButton";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+
+const NAV_LINKS = [
+  { name: "Home", href: "#" },
+  { name: "About", href: "#about" },
+  { name: "Specialties", href: "#specialities" },
+  { name: "Process", href: "#process" },
+  { name: "Work", href: "#work" },
+  { name: "Journey", href: "#journey" },
+  { name: "Contact", href: "#contact" },
+];
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("Home");
 
-  const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Specialities", href: "#specialities" },
-    { name: "Overview", href: "#overview" },
-    { name: "Mentorship", href: "#supervision" },
-    { name: "Inventions", href: "#work" },
-    { name: "Publications", href: "#publications" },
-    { name: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#fbf9f4]/95 backdrop-blur-md border-b border-[#ebdcc9] py-3.5 sm:py-4">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        
-        {/* Brand Logo - Serif 'SM' + 'Dr. Suresh Mani' */}
-        <a href="#" className="flex items-center gap-2.5 group">
-          <span className="font-serif text-2xl font-bold tracking-tight text-[#064e3b]">
-            SM
-          </span>
-          <span className="font-bold text-slate-900 tracking-tight text-lg sm:text-xl">
-            Dr. Suresh Mani
-          </span>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#436993]/92 backdrop-blur-md shadow-[0_8px_30px_rgba(18,38,68,0.18)] py-3 border-b border-white/15"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+        {/* Brand Logo */}
+        <a href="#" aria-label="Dr. Suresh Mani Home">
+          <BrandLogo variant="light" />
         </a>
 
-        {/* Center Nav Links */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-xs lg:text-[13px] font-semibold text-slate-700 hover:text-[#064e3b] transition-colors py-1"
-            >
-              {link.name}
-            </a>
-          ))}
+        {/* Center Navigation Links */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+          {NAV_LINKS.map((link) => {
+            const isActive = active === link.name;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setActive(link.name)}
+                className={`relative flex items-center gap-1.5 text-xs lg:text-[13px] font-medium transition-colors py-1 ${
+                  isActive ? "text-white font-semibold" : "text-white/80 hover:text-white"
+                }`}
+              >
+                {isActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-white inline-block" />
+                )}
+                <span>{link.name}</span>
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Right CTA Button: Dark Green Pill 'Let's Talk ↗' */}
+        {/* Right White CTA Button */}
         <div className="hidden sm:flex items-center">
-          <a
-            href="#contact"
-            className="btn-pill-green text-xs py-2.5 px-6"
-          >
+          <GsapButton variant="white" href="#contact" className="!px-5 !py-2.5 !rounded-xl">
             <span>Let&apos;s Talk</span>
-            <ArrowUpRight size={15} />
-          </a>
+          </GsapButton>
         </div>
 
-        {/* Mobile Hamburger with proper touch target (min 44px) */}
+        {/* Mobile Hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation menu"
-          className="md:hidden p-2.5 rounded-xl text-slate-800 hover:bg-[#f4ebe0] transition-colors focus:outline-none cursor-pointer"
+          className="md:hidden p-2 rounded-xl text-white bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-
       </div>
 
-      {/* Mobile Drawer (Warm champagne theme with smooth links) */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#fbf9f4] border-b border-[#ebdcc9] px-6 py-5 space-y-3 mt-3 shadow-xl animate-in slide-in-from-top-2 duration-200">
-          {navLinks.map((link) => (
+        <div className="md:hidden mx-4 mt-3 rounded-2xl bg-[#24426b]/95 backdrop-blur-lg border border-white/15 p-5 space-y-2 shadow-2xl">
+          {NAV_LINKS.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block text-sm font-bold text-slate-800 hover:text-[#064e3b] py-2 border-b border-[#ebdcc9]/40"
+              onClick={() => {
+                setActive(link.name);
+                setMobileOpen(false);
+              }}
+              className="flex items-center justify-between text-sm font-medium text-white/90 hover:text-white py-2.5 border-b border-white/10 last:border-b-0"
             >
-              {link.name}
+              <span>{link.name}</span>
+              <ArrowUpRight size={14} className="text-white/60" />
             </a>
           ))}
-          <div className="pt-2">
+          <div className="pt-3">
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="btn-pill-green text-xs w-full py-3 justify-center"
+              className="w-full py-2.5 rounded-xl bg-white text-[#1b3459] text-xs font-bold flex items-center justify-center gap-1.5"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
